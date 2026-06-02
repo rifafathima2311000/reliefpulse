@@ -13,7 +13,9 @@ import {
   PackageSearch,
   BrainCircuit,
   TrendingUp,
-  AlertCircle
+  AlertCircle,
+  IndianRupee,
+  HeartHandshake
 } from "lucide-react";
 import {
   LineChart,
@@ -26,6 +28,7 @@ import {
   Legend
 } from "recharts";
 import { Progress } from "@/components/ui/progress";
+import { formatINR } from "@/lib/formatINR";
 
 export default function Dashboard() {
   const { data: stats, isLoading: statsLoading } = useGetDashboardStats();
@@ -37,7 +40,7 @@ export default function Dashboard() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Command Dashboard</h1>
-          <p className="text-muted-foreground">Real-time overview of global relief operations.</p>
+          <p className="text-muted-foreground">Real-time overview of relief operations across India.</p>
         </div>
         <div className="flex items-center gap-2 px-3 py-1.5 bg-card border border-border rounded-md text-sm font-medium">
           <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
@@ -84,12 +87,55 @@ export default function Dashboard() {
         />
       </div>
 
+      {/* Secondary stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <Card className="bg-primary/5 border-primary/20">
+          <CardContent className="p-4 flex items-center gap-4">
+            <div className="p-2.5 rounded-lg bg-primary/10">
+              <IndianRupee className="w-5 h-5 text-primary" />
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground font-medium">Total Donations Received</p>
+              {statsLoading ? <Skeleton className="h-6 w-24 mt-1" /> : (
+                <p className="text-xl font-bold text-primary font-mono">{formatINR(stats?.totalDonations ?? 0)}</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="bg-destructive/5 border-destructive/20">
+          <CardContent className="p-4 flex items-center gap-4">
+            <div className="p-2.5 rounded-lg bg-destructive/10">
+              <HeartHandshake className="w-5 h-5 text-destructive" />
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground font-medium">Total Beneficiaries</p>
+              {statsLoading ? <Skeleton className="h-6 w-24 mt-1" /> : (
+                <p className="text-xl font-bold text-destructive">{(stats?.totalBeneficiaries ?? 0).toLocaleString("en-IN")}</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="bg-warning/5 border-warning/20">
+          <CardContent className="p-4 flex items-center gap-4">
+            <div className="p-2.5 rounded-lg bg-warning/10">
+              <AlertTriangle className="w-5 h-5 text-warning" />
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground font-medium">Missing Persons</p>
+              {statsLoading ? <Skeleton className="h-6 w-24 mt-1" /> : (
+                <p className="text-xl font-bold text-warning">{(stats?.missingPersons ?? 0).toLocaleString("en-IN")}</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Timeline Chart */}
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Operations Timeline</CardTitle>
-            <CardDescription>Incidents and requests over the past 30 days</CardDescription>
+            <CardDescription>Incidents and requests over the past 12 months</CardDescription>
           </CardHeader>
           <CardContent>
             {timelineLoading ? (
@@ -147,11 +193,11 @@ export default function Dashboard() {
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-sm font-medium">
                     <span>Overall Risk Score</span>
-                    <span className={predictions.riskScore > 75 ? "text-destructive" : predictions.riskScore > 50 ? "text-warning" : "text-success"}>
-                      {predictions.riskScore}/100
+                    <span className={Number(predictions.riskScore) > 75 ? "text-destructive" : Number(predictions.riskScore) > 50 ? "text-warning" : "text-success"}>
+                      {Math.round(Number(predictions.riskScore) * 100)}/100
                     </span>
                   </div>
-                  <Progress value={predictions.riskScore} className="h-2" />
+                  <Progress value={Number(predictions.riskScore) * 100} className="h-2" />
                 </div>
                 
                 <div className="space-y-3">
@@ -226,9 +272,9 @@ function StatCard({
               <Skeleton className="h-8 w-16" />
             ) : (
               <div className="flex items-baseline gap-2">
-                <h2 className="text-3xl font-bold">{value || 0}</h2>
+                <h2 className="text-3xl font-bold">{(value || 0).toLocaleString("en-IN")}</h2>
                 {total !== undefined && (
-                  <span className="text-sm text-muted-foreground font-medium">/ {total}</span>
+                  <span className="text-sm text-muted-foreground font-medium">/ {total.toLocaleString("en-IN")}</span>
                 )}
               </div>
             )}

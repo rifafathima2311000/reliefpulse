@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { formatINR } from "@/lib/formatINR";
 
 export default function Reports() {
   const [activeTab, setActiveTab] = useState("impact");
@@ -73,10 +74,10 @@ export default function Reports() {
                         <TableRow key={i}>
                           <TableCell className="font-medium">{d.disasterName}</TableCell>
                           <TableCell className="capitalize">{d.type}</TableCell>
-                          <TableCell className="text-right">{d.affectedCount.toLocaleString()}</TableCell>
-                          <TableCell className="text-right">{d.requestCount.toLocaleString()}</TableCell>
-                          <TableCell className="text-right">{d.resourcesDeployed.toLocaleString()}</TableCell>
-                          <TableCell className="text-right">{d.volunteersDeployed.toLocaleString()}</TableCell>
+                          <TableCell className="text-right">{d.affectedCount.toLocaleString("en-IN")}</TableCell>
+                          <TableCell className="text-right">{d.requestCount.toLocaleString("en-IN")}</TableCell>
+                          <TableCell className="text-right">{d.resourcesDeployed.toLocaleString("en-IN")}</TableCell>
+                          <TableCell className="text-right">{d.volunteersDeployed.toLocaleString("en-IN")}</TableCell>
                         </TableRow>
                       ))
                     )}
@@ -98,15 +99,15 @@ export default function Reports() {
                   <div className="grid grid-cols-3 gap-4 border-b pb-6">
                     <div>
                       <p className="text-sm text-muted-foreground">Total Units</p>
-                      <p className="text-2xl font-bold">{resourceData?.totalResources.toLocaleString() || 0}</p>
+                      <p className="text-2xl font-bold">{resourceData?.totalResources.toLocaleString("en-IN") || 0}</p>
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Available</p>
-                      <p className="text-2xl font-bold text-success">{resourceData?.available.toLocaleString() || 0}</p>
+                      <p className="text-2xl font-bold text-success">{resourceData?.available.toLocaleString("en-IN") || 0}</p>
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Deployed</p>
-                      <p className="text-2xl font-bold text-primary">{resourceData?.deployed.toLocaleString() || 0}</p>
+                      <p className="text-2xl font-bold text-primary">{resourceData?.deployed.toLocaleString("en-IN") || 0}</p>
                     </div>
                   </div>
                   
@@ -124,7 +125,7 @@ export default function Reports() {
                         <TableRow key={i}>
                           <TableCell className="font-medium">{c.centerName}</TableCell>
                           <TableCell className="text-right">{c.resourceCount}</TableCell>
-                          <TableCell className="text-right">{c.totalQuantity.toLocaleString()}</TableCell>
+                          <TableCell className="text-right">{c.totalQuantity.toLocaleString("en-IN")}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -146,7 +147,7 @@ export default function Reports() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Organization</TableHead>
-                      <TableHead className="text-right">Funds Raised</TableHead>
+                      <TableHead className="text-right">Funds Raised (₹)</TableHead>
                       <TableHead className="text-right">Volunteers</TableHead>
                       <TableHead className="text-right">Beneficiaries</TableHead>
                     </TableRow>
@@ -158,9 +159,9 @@ export default function Reports() {
                       ngoData.map((n, i) => (
                         <TableRow key={i}>
                           <TableCell className="font-medium">{n.ngoName}</TableCell>
-                          <TableCell className="text-right">${n.totalDonations.toLocaleString()}</TableCell>
+                          <TableCell className="text-right font-mono text-success">{formatINR(n.totalDonations)}</TableCell>
                           <TableCell className="text-right">{n.volunteerCount}</TableCell>
-                          <TableCell className="text-right">{n.beneficiariesHelped.toLocaleString()}</TableCell>
+                          <TableCell className="text-right">{n.beneficiariesHelped.toLocaleString("en-IN")}</TableCell>
                         </TableRow>
                       ))
                     )}

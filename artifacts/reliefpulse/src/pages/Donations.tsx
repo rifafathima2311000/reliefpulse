@@ -17,9 +17,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Plus, Search, DollarSign, Package, Loader2 } from "lucide-react";
+import { Plus, Search, IndianRupee, Package, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
+import { formatINR, formatINRFull } from "@/lib/formatINR";
 
 const donationSchema = z.object({
   donorName: z.string().min(2),
@@ -42,6 +43,9 @@ export default function Donations() {
     (d.ngoName && d.ngoName.toLowerCase().includes(search.toLowerCase()))
   );
 
+  const totalMoney = donations?.filter(d => d.type === 'money').reduce((acc, d) => acc + d.amount, 0) ?? 0;
+  const totalResources = donations?.filter(d => d.type === 'resource').reduce((acc, d) => acc + (d.resourceQuantity || 0), 0) ?? 0;
+
   return (
     <div className="p-6 space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -56,21 +60,23 @@ export default function Donations() {
         <Card className="bg-primary/5 border-primary/20">
           <CardHeader className="pb-2">
             <CardDescription className="font-semibold text-primary flex items-center gap-2">
-              <DollarSign className="w-4 h-4" /> Treasury
+              <IndianRupee className="w-4 h-4" /> Treasury (Financial Donations)
             </CardDescription>
-            <CardTitle className="text-4xl">
-              ${donations?.filter(d => d.type === 'money').reduce((acc, d) => acc + d.amount, 0).toLocaleString() || 0}
+            <CardTitle className="text-4xl font-mono">
+              {formatINR(totalMoney)}
             </CardTitle>
+            <p className="text-xs text-muted-foreground pt-1">{formatINRFull(totalMoney)} total received</p>
           </CardHeader>
         </Card>
         <Card className="bg-success/5 border-success/20">
           <CardHeader className="pb-2">
             <CardDescription className="font-semibold text-success flex items-center gap-2">
-              <Package className="w-4 h-4" /> Asset Contributions
+              <Package className="w-4 h-4" /> Asset Contributions (Material)
             </CardDescription>
             <CardTitle className="text-4xl">
-              {donations?.filter(d => d.type === 'resource').reduce((acc, d) => acc + (d.resourceQuantity || 0), 0).toLocaleString() || 0}
+              {totalResources.toLocaleString("en-IN")}
             </CardTitle>
+            <p className="text-xs text-muted-foreground pt-1">total resource units donated</p>
           </CardHeader>
         </Card>
       </div>
@@ -129,7 +135,7 @@ export default function Donations() {
                         </TableCell>
                         <TableCell className="font-mono text-sm">
                           {donation.type === 'money' 
-                            ? `$${donation.amount.toLocaleString()}`
+                            ? formatINRFull(donation.amount)
                             : `${donation.resourceQuantity}x ${donation.resourceType?.replace('_', ' ')}`
                           }
                         </TableCell>
@@ -235,7 +241,7 @@ function CreateDonationModal({ open, setOpen }: { open: boolean, setOpen: (v: bo
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
                     <SelectContent>
-                      <SelectItem value="money">Financial Fund</SelectItem>
+                      <SelectItem value="money">Financial Fund (₹ INR)</SelectItem>
                       <SelectItem value="resource">Material Asset</SelectItem>
                     </SelectContent>
                   </Select>
@@ -250,8 +256,13 @@ function CreateDonationModal({ open, setOpen }: { open: boolean, setOpen: (v: bo
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Amount (USD)</FormLabel>
-                    <FormControl><Input type="number" {...field} /></FormControl>
+                    <FormLabel>Amount (₹ INR)</FormLabel>
+                    <FormControl>
+                      <div className="relative">
+                        <span className="absolute left-3 top-2.5 text-muted-foreground font-semibold">₹</span>
+                        <Input type="number" className="pl-7" placeholder="0" {...field} />
+                      </div>
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
