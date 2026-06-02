@@ -1,0 +1,387 @@
+Build a complete, fully functional, production-ready website called:
+
+RELIEFPULSE – AI-Powered Disaster Relief Resource Management System
+
+Project Objective:
+Create a centralized platform that helps governments, NGOs, relief centers, volunteers, and affected citizens coordinate disaster relief operations during floods, cyclones, earthquakes, landslides, tsunamis, pandemics, and other emergencies.
+
+The website must be fully functional with connected modules, dashboards, reports, AI features, chatbot support, notifications, realistic sample data, and a complete relational database.
+
+IMPORTANT REQUIREMENTS
+
+* Build a complete working website, not a UI mockup.
+* All modules must be interconnected.
+* Generate realistic sample data automatically.
+* Include a complete database schema.
+* Include CRUD operations.
+* No placeholder pages.
+* No dummy buttons.
+* All dashboards must display real data.
+* Production-ready MCA final-year project.
+* Responsive on desktop, tablet, and mobile.
+* Modern government-grade UI.
+
+=================================================
+USER ROLES
+==========
+
+1. Admin
+2. Authority
+3. NGO
+4. Relief Center
+5. Volunteer
+6. Victim/User
+
+=================================================
+AUTHENTICATION MODULE
+=====================
+
+* Registration
+* Login
+* Forgot Password
+* Password Reset
+* Profile Management
+* Role-Based Access Control
+* Session Management
+* Secure Authentication
+
+=================================================
+ADMIN MODULE
+============
+
+* Manage Disasters
+* Manage Users
+* Manage NGOs
+* Manage Authorities
+* Manage Volunteers
+* Manage Relief Centers
+* Manage Resources
+* Generate Reports
+* Monitor System Activity
+* Analytics Dashboard
+
+=================================================
+AUTHORITY MODULE
+================
+
+* Monitor Disaster Situations
+* Track Resource Distribution
+* View High Priority Requests
+* View AI Predictions
+* Monitor Relief Centers
+* Generate Government Reports
+* Monitor NGO Activities
+
+=================================================
+VICTIM MODULE
+=============
+
+* Submit Emergency Requests
+* Request Food
+* Request Water
+* Request Medicines
+* Request Shelter
+* Request Clothes
+* Upload Supporting Images
+* Track Request Status
+* Receive Notifications
+* Chatbot Assistance
+
+=================================================
+VOLUNTEER MODULE
+================
+
+* Register Availability
+* Accept Missions
+* Update Delivery Status
+* Track Assignments
+* Submit Field Reports
+* Receive Notifications
+
+=================================================
+RELIEF CENTER MODULE
+====================
+
+* Add Resources
+* Manage Inventory
+* Update Stock Levels
+* Dispatch Resources
+* Resource Transfer
+* View Pending Requests
+* Resource Analytics
+
+=================================================
+NGO MODULE
+==========
+
+* Create Campaigns
+* Donate Resources
+* Track Beneficiaries
+* Manage Volunteers
+* Generate Reports
+* Monitor Donations
+
+=================================================
+RESOURCE MANAGEMENT MODULE
+==========================
+
+Resource Categories:
+
+* Food Kits
+* Drinking Water
+* Medicines
+* Clothes
+* Blankets
+* Shelter Kits
+* Medical Supplies
+
+Features:
+
+* Add Resource
+* Update Resource
+* Delete Resource
+* Inventory Tracking
+* Resource Allocation
+* Resource Distribution History
+* Resource Transfers
+* Low Stock Alerts
+* Damaged Resource Tracking
+* Expired Resource Tracking
+* Resource Utilization Reports
+
+=================================================
+AI RESOURCE MANAGEMENT
+======================
+
+* AI Resource Allocation Engine
+* AI Request Prioritization
+* Resource Shortage Prediction
+* Demand Forecasting
+* Smart Resource Recommendations
+* Disaster Severity Prediction
+* Beneficiary Need Prediction
+* Risk Assessment Dashboard
+* Fraudulent Request Detection
+
+=================================================
+ADVANCED AI EMERGENCY CHATBOT
+=============================
+
+* 24/7 AI Assistant
+* Multilingual Support
+* Emergency Guidance
+* Safety Instructions
+* First Aid Guidance
+* Relief Center Information
+* Resource Availability Queries
+* Help Users Submit Requests
+* Missing Person Assistance
+* Donation Assistance
+* Volunteer Assistance
+* FAQ Support
+* Smart Recommendations
+* Context-Aware Conversations
+* Sentiment Analysis
+* Urgency Detection
+* Critical Alert Detection
+
+Voice Features:
+
+* Speech-to-Text
+* Voice Commands
+* Voice-Based Emergency Requests
+* Text-to-Speech Responses
+
+=================================================
+DONATION MANAGEMENT MODULE
+==========================
+
+* Money Donations
+* Resource Donations
+* Campaign Management
+* Donor Management
+* Donation Tracking
+* Transparency Reports
+* Fund Utilization Reports
+
+=================================================
+MISSING PERSON TRACKING MODULE
+==============================
+
+* Register Missing Person
+* Search Missing Person
+* Upload Photos
+* Status Updates
+* Reunification Tracking
+
+=================================================
+EMERGENCY MEDICAL ASSISTANCE
+============================
+
+* Ambulance Requests
+* Emergency Medicine Requests
+* Medical Camp Information
+* Patient Tracking
+* Medical Reports
+
+=================================================
+WEATHER INTELLIGENCE MODULE
+===========================
+
+* Weather Dashboard
+* Rainfall Monitoring
+* Cyclone Alerts
+* Flood Warnings
+* Disaster Risk Monitoring
+* Weather Analytics
+
+=================================================
+GIS MAP MODULE
+==============
+
+* Interactive Disaster Map
+* Affected Areas
+* Relief Centers
+* Volunteer Locations
+* Resource Availability Map
+* Heatmaps
+* Disaster Zones
+
+=================================================
+LIVE MONITORING MODULE
+======================
+
+* Live Dashboard
+* Live Resource Updates
+* Live Request Tracking
+* Live Volunteer Tracking
+* Live Statistics
+
+=================================================
+NOTIFICATION SYSTEM
+===================
+
+* In-App Notifications
+* Email Alerts
+* Emergency Broadcasts
+* High Priority Warnings
+* Request Status Updates
+
+=================================================
+ANALYTICS DASHBOARD
+===================
+
+* Resource Allocation Analytics
+* Resource Consumption Trends
+* Volunteer Performance Reports
+* Disaster Impact Analytics
+* Donation Analytics
+* Beneficiary Analytics
+* Predictive Analytics
+* AI Insights Dashboard
+
+=================================================
+REPORTS
+=======
+
+* Resource Allocation Report
+* Volunteer Activity Report
+* NGO Performance Report
+* Disaster Impact Report
+* Donation Report
+* Resource Consumption Report
+* Request Status Report
+* Relief Center Performance Report
+
+=================================================
+SAMPLE DATA
+===========
+
+Automatically Generate:
+
+* 100 Victims
+* 50 Volunteers
+* 20 Relief Centers
+* 15 NGOs
+* 10 Authorities
+* 500 Relief Requests
+* 1000 Inventory Records
+* 500 Donations
+* 50 Missing Person Records
+* 20 Disaster Events
+* Historical Disaster Data
+
+=================================================
+DATABASE
+========
+
+Generate complete relational database schema including:
+
+* Users
+* Roles
+* Disasters
+* Requests
+* Resources
+* Inventory
+* Relief Centers
+* NGOs
+* Volunteers
+* Donations
+* Missing Persons
+* Notifications
+* Chatbot Logs
+* Reports
+
+Include:
+
+* Foreign Keys
+* Constraints
+* Relationships
+* Seed Data
+
+=================================================
+UI REQUIREMENTS
+===============
+
+* Modern Enterprise Dashboard
+* Government-Grade Design
+* Dark Mode
+* Light Mode
+* Responsive Layout
+* Interactive Charts
+* Statistics Cards
+* Professional Color Scheme
+* Modern Navigation
+* Attractive Landing Page
+
+=================================================
+PAGES
+=====
+
+* Home
+* About
+* Login
+* Register
+* Dashboard
+* Disaster Management
+* Resource Management
+* Inventory Management
+* Victim Portal
+* Volunteer Portal
+* NGO Portal
+* Relief Center Portal
+* Authority Portal
+* Donation Center
+* Missing Person Center
+* Medical Assistance Center
+* Weather Center
+* GIS Map Center
+* Analytics Dashboard
+* Reports Center
+* AI Chatbot Support
+* Notifications Center
+* Contact Page
+
+Expected Result:
+
+Generate a complete enterprise-level disaster management website with fully functional modules, dashboards, AI features, chatbot, maps, reports, notifications, realistic sample data, working database integration, and production-ready design suitable for MCA final-year project submission, demonstration, and deployment.

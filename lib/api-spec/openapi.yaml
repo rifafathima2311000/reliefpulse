@@ -1,22 +1,51 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: ReliefPulse - AI-Powered Disaster Relief Resource Management API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: users
+    description: User management
+  - name: disasters
+    description: Disaster management
+  - name: requests
+    description: Emergency relief requests
+  - name: resources
+    description: Resource management
+  - name: inventory
+    description: Inventory management
+  - name: relief-centers
+    description: Relief center management
+  - name: ngos
+    description: NGO management
+  - name: volunteers
+    description: Volunteer management
+  - name: donations
+    description: Donation management
+  - name: missing-persons
+    description: Missing person tracking
+  - name: notifications
+    description: Notifications
+  - name: analytics
+    description: Analytics and dashboards
+  - name: chatbot
+    description: AI chatbot
+  - name: reports
+    description: Reports
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +53,1119 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # AUTH
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: User registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  # USERS
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List all users
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserList"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    patch:
+      operationId: updateUser
+      tags: [users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdate"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # DISASTERS
+  /disasters:
+    get:
+      operationId: listDisasters
+      tags: [disasters]
+      summary: List all disasters
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of disasters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Disaster"
+    post:
+      operationId: createDisaster
+      tags: [disasters]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DisasterInput"
+      responses:
+        "201":
+          description: Created disaster
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Disaster"
+
+  /disasters/{id}:
+    get:
+      operationId: getDisaster
+      tags: [disasters]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Disaster
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Disaster"
+    patch:
+      operationId: updateDisaster
+      tags: [disasters]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DisasterUpdate"
+      responses:
+        "200":
+          description: Updated disaster
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Disaster"
+    delete:
+      operationId: deleteDisaster
+      tags: [disasters]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # RELIEF REQUESTS
+  /requests:
+    get:
+      operationId: listRequests
+      tags: [requests]
+      summary: List relief requests
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: priority
+          in: query
+          schema:
+            type: string
+        - name: disasterId
+          in: query
+          schema:
+            type: integer
+        - name: userId
+          in: query
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RequestList"
+    post:
+      operationId: createRequest
+      tags: [requests]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RequestInput"
+      responses:
+        "201":
+          description: Created request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReliefRequest"
+
+  /requests/{id}:
+    get:
+      operationId: getRequest
+      tags: [requests]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Relief request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReliefRequest"
+    patch:
+      operationId: updateRequest
+      tags: [requests]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RequestUpdate"
+      responses:
+        "200":
+          description: Updated request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReliefRequest"
+
+  # RESOURCES
+  /resources:
+    get:
+      operationId: listResources
+      tags: [resources]
+      summary: List resources
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: centerId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of resources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Resource"
+    post:
+      operationId: createResource
+      tags: [resources]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceInput"
+      responses:
+        "201":
+          description: Created resource
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resource"
+
+  /resources/{id}:
+    get:
+      operationId: getResource
+      tags: [resources]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Resource
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resource"
+    patch:
+      operationId: updateResource
+      tags: [resources]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceUpdate"
+      responses:
+        "200":
+          description: Updated resource
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resource"
+    delete:
+      operationId: deleteResource
+      tags: [resources]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # INVENTORY
+  /inventory:
+    get:
+      operationId: listInventory
+      tags: [inventory]
+      summary: List inventory records
+      parameters:
+        - name: centerId
+          in: query
+          schema:
+            type: integer
+        - name: lowStock
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Inventory
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InventoryItem"
+    post:
+      operationId: createInventoryItem
+      tags: [inventory]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryInput"
+      responses:
+        "201":
+          description: Created inventory item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItem"
+
+  /inventory/{id}:
+    patch:
+      operationId: updateInventoryItem
+      tags: [inventory]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItem"
+    delete:
+      operationId: deleteInventoryItem
+      tags: [inventory]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # RELIEF CENTERS
+  /relief-centers:
+    get:
+      operationId: listReliefCenters
+      tags: [relief-centers]
+      summary: List relief centers
+      responses:
+        "200":
+          description: List of relief centers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReliefCenter"
+    post:
+      operationId: createReliefCenter
+      tags: [relief-centers]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReliefCenterInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReliefCenter"
+
+  /relief-centers/{id}:
+    get:
+      operationId: getReliefCenter
+      tags: [relief-centers]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Relief center
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReliefCenter"
+    patch:
+      operationId: updateReliefCenter
+      tags: [relief-centers]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReliefCenterUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReliefCenter"
+    delete:
+      operationId: deleteReliefCenter
+      tags: [relief-centers]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # NGOs
+  /ngos:
+    get:
+      operationId: listNgos
+      tags: [ngos]
+      summary: List NGOs
+      responses:
+        "200":
+          description: List of NGOs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Ngo"
+    post:
+      operationId: createNgo
+      tags: [ngos]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NgoInput"
+      responses:
+        "201":
+          description: Created NGO
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ngo"
+
+  /ngos/{id}:
+    get:
+      operationId: getNgo
+      tags: [ngos]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: NGO
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ngo"
+    patch:
+      operationId: updateNgo
+      tags: [ngos]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NgoUpdate"
+      responses:
+        "200":
+          description: Updated NGO
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ngo"
+    delete:
+      operationId: deleteNgo
+      tags: [ngos]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # VOLUNTEERS
+  /volunteers:
+    get:
+      operationId: listVolunteers
+      tags: [volunteers]
+      summary: List volunteers
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: disasterId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of volunteers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Volunteer"
+    post:
+      operationId: createVolunteer
+      tags: [volunteers]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VolunteerInput"
+      responses:
+        "201":
+          description: Created volunteer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Volunteer"
+
+  /volunteers/{id}:
+    get:
+      operationId: getVolunteer
+      tags: [volunteers]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Volunteer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Volunteer"
+    patch:
+      operationId: updateVolunteer
+      tags: [volunteers]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VolunteerUpdate"
+      responses:
+        "200":
+          description: Updated volunteer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Volunteer"
+
+  # DONATIONS
+  /donations:
+    get:
+      operationId: listDonations
+      tags: [donations]
+      summary: List donations
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+        - name: ngoId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of donations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Donation"
+    post:
+      operationId: createDonation
+      tags: [donations]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonationInput"
+      responses:
+        "201":
+          description: Created donation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Donation"
+
+  /donations/{id}:
+    get:
+      operationId: getDonation
+      tags: [donations]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Donation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Donation"
+
+  # MISSING PERSONS
+  /missing-persons:
+    get:
+      operationId: listMissingPersons
+      tags: [missing-persons]
+      summary: List missing persons
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: disasterId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of missing persons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MissingPerson"
+    post:
+      operationId: createMissingPerson
+      tags: [missing-persons]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MissingPersonInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissingPerson"
+
+  /missing-persons/{id}:
+    get:
+      operationId: getMissingPerson
+      tags: [missing-persons]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Missing person
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissingPerson"
+    patch:
+      operationId: updateMissingPerson
+      tags: [missing-persons]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MissingPersonUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissingPerson"
+
+  # NOTIFICATIONS
+  /notifications:
+    get:
+      operationId: listNotifications
+      tags: [notifications]
+      summary: List notifications
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: integer
+        - name: unread
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notification"
+
+  /notifications/{id}/read:
+    patch:
+      operationId: markNotificationRead
+      tags: [notifications]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Marked as read
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Notification"
+
+  # ANALYTICS
+  /analytics/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [analytics]
+      summary: Get main dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /analytics/requests-by-type:
+    get:
+      operationId: getRequestsByType
+      tags: [analytics]
+      summary: Requests grouped by resource type
+      responses:
+        "200":
+          description: Requests by type
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TypeCount"
+
+  /analytics/resources-by-center:
+    get:
+      operationId: getResourcesByCenter
+      tags: [analytics]
+      summary: Resource counts by relief center
+      responses:
+        "200":
+          description: Resources by center
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CenterResourceCount"
+
+  /analytics/disaster-timeline:
+    get:
+      operationId: getDisasterTimeline
+      tags: [analytics]
+      summary: Disaster events over time
+      responses:
+        "200":
+          description: Timeline data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimelinePoint"
+
+  /analytics/volunteer-performance:
+    get:
+      operationId: getVolunteerPerformance
+      tags: [analytics]
+      summary: Volunteer activity metrics
+      responses:
+        "200":
+          description: Volunteer performance
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VolunteerPerf"
+
+  /analytics/donation-summary:
+    get:
+      operationId: getDonationSummary
+      tags: [analytics]
+      summary: Donation summary and trends
+      responses:
+        "200":
+          description: Donation summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DonationSummary"
+
+  /analytics/ai-predictions:
+    get:
+      operationId: getAiPredictions
+      tags: [analytics]
+      summary: AI resource shortage predictions and recommendations
+      responses:
+        "200":
+          description: AI predictions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiPredictions"
+
+  # CHATBOT
+  /chatbot/message:
+    post:
+      operationId: sendChatMessage
+      tags: [chatbot]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageInput"
+      responses:
+        "200":
+          description: Chat response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+
+  /chatbot/history:
+    get:
+      operationId: getChatHistory
+      tags: [chatbot]
+      parameters:
+        - name: sessionId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Chat history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatMessage"
+
+  # REPORTS
+  /reports/resource-allocation:
+    get:
+      operationId: getResourceAllocationReport
+      tags: [reports]
+      responses:
+        "200":
+          description: Resource allocation report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceReport"
+
+  /reports/ngo-performance:
+    get:
+      operationId: getNgoPerformanceReport
+      tags: [reports]
+      responses:
+        "200":
+          description: NGO performance report
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NgoReport"
+
+  /reports/disaster-impact:
+    get:
+      operationId: getDisasterImpactReport
+      tags: [reports]
+      responses:
+        "200":
+          description: Disaster impact report
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DisasterImpact"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +1176,900 @@ components:
       required:
         - status
 
+    # AUTH
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    RegisterInput:
+      type: object
+      required: [name, email, password, role]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+        phone:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+
+    AuthResponse:
+      type: object
+      required: [user, token]
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+
+    # USER
+    User:
+      type: object
+      required: [id, name, email, role, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        phone:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        avatar:
+          type: ["string", "null"]
+        status:
+          type: string
+        createdAt:
+          type: string
+
+    UserList:
+      type: object
+      required: [data, total, page, limit]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    UserUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        status:
+          type: string
+
+    # DISASTER
+    Disaster:
+      type: object
+      required: [id, name, type, severity, status, location, affectedCount, startDate, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        severity:
+          type: string
+        status:
+          type: string
+        location:
+          type: string
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        affectedCount:
+          type: integer
+        description:
+          type: ["string", "null"]
+        startDate:
+          type: string
+        endDate:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    DisasterInput:
+      type: object
+      required: [name, type, severity, status, location, startDate]
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        severity:
+          type: string
+        status:
+          type: string
+        location:
+          type: string
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        affectedCount:
+          type: integer
+        description:
+          type: ["string", "null"]
+        startDate:
+          type: string
+        endDate:
+          type: ["string", "null"]
+
+    DisasterUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        severity:
+          type: string
+        status:
+          type: string
+        affectedCount:
+          type: integer
+        description:
+          type: ["string", "null"]
+        endDate:
+          type: ["string", "null"]
+
+    # RELIEF REQUEST
+    ReliefRequest:
+      type: object
+      required: [id, userId, disasterId, resourceType, quantity, priority, status, location, createdAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        disasterId:
+          type: integer
+        userName:
+          type: ["string", "null"]
+        disasterName:
+          type: ["string", "null"]
+        resourceType:
+          type: string
+        quantity:
+          type: integer
+        priority:
+          type: string
+        status:
+          type: string
+        location:
+          type: string
+        description:
+          type: ["string", "null"]
+        aiScore:
+          type: ["number", "null"]
+        assignedVolunteerId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    RequestList:
+      type: object
+      required: [data, total, page, limit]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReliefRequest"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    RequestInput:
+      type: object
+      required: [disasterId, resourceType, quantity, location]
+      properties:
+        disasterId:
+          type: integer
+        resourceType:
+          type: string
+        quantity:
+          type: integer
+        location:
+          type: string
+        description:
+          type: ["string", "null"]
+
+    RequestUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+        priority:
+          type: string
+        assignedVolunteerId:
+          type: ["integer", "null"]
+
+    # RESOURCE
+    Resource:
+      type: object
+      required: [id, name, category, unit, centerId, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        unit:
+          type: string
+        centerId:
+          type: integer
+        centerName:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    ResourceInput:
+      type: object
+      required: [name, category, unit, centerId]
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        unit:
+          type: string
+        centerId:
+          type: integer
+        description:
+          type: ["string", "null"]
+
+    ResourceUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: ["string", "null"]
+
+    # INVENTORY
+    InventoryItem:
+      type: object
+      required: [id, resourceId, centerId, quantity, minThreshold, createdAt]
+      properties:
+        id:
+          type: integer
+        resourceId:
+          type: integer
+        centerId:
+          type: integer
+        resourceName:
+          type: ["string", "null"]
+        centerName:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        quantity:
+          type: integer
+        minThreshold:
+          type: integer
+        damagedCount:
+          type: integer
+        expiredCount:
+          type: integer
+        lastUpdated:
+          type: string
+        createdAt:
+          type: string
+
+    InventoryInput:
+      type: object
+      required: [resourceId, centerId, quantity, minThreshold]
+      properties:
+        resourceId:
+          type: integer
+        centerId:
+          type: integer
+        quantity:
+          type: integer
+        minThreshold:
+          type: integer
+        damagedCount:
+          type: integer
+        expiredCount:
+          type: integer
+
+    InventoryUpdate:
+      type: object
+      properties:
+        quantity:
+          type: integer
+        minThreshold:
+          type: integer
+        damagedCount:
+          type: integer
+        expiredCount:
+          type: integer
+
+    # RELIEF CENTER
+    ReliefCenter:
+      type: object
+      required: [id, name, location, capacity, currentOccupancy, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        location:
+          type: string
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        capacity:
+          type: integer
+        currentOccupancy:
+          type: integer
+        status:
+          type: string
+        contactName:
+          type: ["string", "null"]
+        contactPhone:
+          type: ["string", "null"]
+        resourceCount:
+          type: integer
+        createdAt:
+          type: string
+
+    ReliefCenterInput:
+      type: object
+      required: [name, location, capacity]
+      properties:
+        name:
+          type: string
+        location:
+          type: string
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        capacity:
+          type: integer
+        contactName:
+          type: ["string", "null"]
+        contactPhone:
+          type: ["string", "null"]
+
+    ReliefCenterUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        capacity:
+          type: integer
+        currentOccupancy:
+          type: integer
+        status:
+          type: string
+        contactName:
+          type: ["string", "null"]
+        contactPhone:
+          type: ["string", "null"]
+
+    # NGO
+    Ngo:
+      type: object
+      required: [id, name, registrationNumber, location, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        registrationNumber:
+          type: string
+        location:
+          type: string
+        email:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        status:
+          type: string
+        focusAreas:
+          type: ["string", "null"]
+        totalDonations:
+          type: number
+        volunteerCount:
+          type: integer
+        createdAt:
+          type: string
+
+    NgoInput:
+      type: object
+      required: [name, registrationNumber, location]
+      properties:
+        name:
+          type: string
+        registrationNumber:
+          type: string
+        location:
+          type: string
+        email:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        focusAreas:
+          type: ["string", "null"]
+
+    NgoUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        status:
+          type: string
+        email:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        focusAreas:
+          type: ["string", "null"]
+
+    # VOLUNTEER
+    Volunteer:
+      type: object
+      required: [id, userId, name, skills, status, createdAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        name:
+          type: string
+        skills:
+          type: string
+        status:
+          type: string
+        location:
+          type: ["string", "null"]
+        ngoId:
+          type: ["integer", "null"]
+        ngoName:
+          type: ["string", "null"]
+        missionsCompleted:
+          type: integer
+        rating:
+          type: ["number", "null"]
+        createdAt:
+          type: string
+
+    VolunteerInput:
+      type: object
+      required: [userId, skills]
+      properties:
+        userId:
+          type: integer
+        skills:
+          type: string
+        location:
+          type: ["string", "null"]
+        ngoId:
+          type: ["integer", "null"]
+
+    VolunteerUpdate:
+      type: object
+      properties:
+        skills:
+          type: string
+        status:
+          type: string
+        location:
+          type: ["string", "null"]
+        missionsCompleted:
+          type: integer
+        rating:
+          type: ["number", "null"]
+
+    # DONATION
+    Donation:
+      type: object
+      required: [id, donorName, type, amount, status, createdAt]
+      properties:
+        id:
+          type: integer
+        donorName:
+          type: string
+        donorEmail:
+          type: ["string", "null"]
+        type:
+          type: string
+        amount:
+          type: number
+        resourceType:
+          type: ["string", "null"]
+        resourceQuantity:
+          type: ["integer", "null"]
+        ngoId:
+          type: ["integer", "null"]
+        ngoName:
+          type: ["string", "null"]
+        disasterId:
+          type: ["integer", "null"]
+        status:
+          type: string
+        message:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    DonationInput:
+      type: object
+      required: [donorName, type, amount]
+      properties:
+        donorName:
+          type: string
+        donorEmail:
+          type: ["string", "null"]
+        type:
+          type: string
+        amount:
+          type: number
+        resourceType:
+          type: ["string", "null"]
+        resourceQuantity:
+          type: ["integer", "null"]
+        ngoId:
+          type: ["integer", "null"]
+        disasterId:
+          type: ["integer", "null"]
+        message:
+          type: ["string", "null"]
+
+    # MISSING PERSON
+    MissingPerson:
+      type: object
+      required: [id, name, age, gender, lastSeenLocation, status, reportedById, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        age:
+          type: integer
+        gender:
+          type: string
+        lastSeenLocation:
+          type: string
+        description:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        status:
+          type: string
+        disasterId:
+          type: ["integer", "null"]
+        disasterName:
+          type: ["string", "null"]
+        reportedById:
+          type: integer
+        reporterName:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    MissingPersonInput:
+      type: object
+      required: [name, age, gender, lastSeenLocation, reportedById]
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+        gender:
+          type: string
+        lastSeenLocation:
+          type: string
+        description:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        disasterId:
+          type: ["integer", "null"]
+        reportedById:
+          type: integer
+
+    MissingPersonUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+        description:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+
+    # NOTIFICATION
+    Notification:
+      type: object
+      required: [id, userId, title, message, type, isRead, createdAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        title:
+          type: string
+        message:
+          type: string
+        type:
+          type: string
+        isRead:
+          type: boolean
+        link:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    # ANALYTICS
+    DashboardStats:
+      type: object
+      required: [totalDisasters, activeDisasters, totalRequests, pendingRequests, totalVolunteers, activeVolunteers, totalReliefCenters, totalNgos, totalDonations, totalBeneficiaries, resourcesDeployed, missingPersons]
+      properties:
+        totalDisasters:
+          type: integer
+        activeDisasters:
+          type: integer
+        totalRequests:
+          type: integer
+        pendingRequests:
+          type: integer
+        fulfilledRequests:
+          type: integer
+        totalVolunteers:
+          type: integer
+        activeVolunteers:
+          type: integer
+        totalReliefCenters:
+          type: integer
+        totalNgos:
+          type: integer
+        totalDonations:
+          type: number
+        totalBeneficiaries:
+          type: integer
+        resourcesDeployed:
+          type: integer
+        missingPersons:
+          type: integer
+        criticalAlerts:
+          type: integer
+
+    TypeCount:
+      type: object
+      required: [type, count]
+      properties:
+        type:
+          type: string
+        count:
+          type: integer
+
+    CenterResourceCount:
+      type: object
+      required: [centerId, centerName, resourceCount, totalQuantity]
+      properties:
+        centerId:
+          type: integer
+        centerName:
+          type: string
+        resourceCount:
+          type: integer
+        totalQuantity:
+          type: integer
+
+    TimelinePoint:
+      type: object
+      required: [date, disasters, requests, donations]
+      properties:
+        date:
+          type: string
+        disasters:
+          type: integer
+        requests:
+          type: integer
+        donations:
+          type: integer
+
+    VolunteerPerf:
+      type: object
+      required: [volunteerId, name, missionsCompleted, rating]
+      properties:
+        volunteerId:
+          type: integer
+        name:
+          type: string
+        missionsCompleted:
+          type: integer
+        rating:
+          type: number
+
+    DonationSummary:
+      type: object
+      required: [totalAmount, totalCount, byType, byMonth]
+      properties:
+        totalAmount:
+          type: number
+        totalCount:
+          type: integer
+        byType:
+          type: array
+          items:
+            $ref: "#/components/schemas/TypeCount"
+        byMonth:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimelinePoint"
+
+    AiPredictions:
+      type: object
+      required: [shortageAlerts, priorityRequests, recommendations, riskScore]
+      properties:
+        shortageAlerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShortageAlert"
+        priorityRequests:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReliefRequest"
+        recommendations:
+          type: array
+          items:
+            type: string
+        riskScore:
+          type: number
+
+    ShortageAlert:
+      type: object
+      required: [resourceType, currentStock, predictedDemand, daysUntilShortage, severity]
+      properties:
+        resourceType:
+          type: string
+        currentStock:
+          type: integer
+        predictedDemand:
+          type: integer
+        daysUntilShortage:
+          type: integer
+        severity:
+          type: string
+
+    # CHATBOT
+    ChatMessageInput:
+      type: object
+      required: [message, sessionId]
+      properties:
+        message:
+          type: string
+        sessionId:
+          type: string
+        userId:
+          type: ["integer", "null"]
+
+    ChatResponse:
+      type: object
+      required: [message, sessionId, timestamp]
+      properties:
+        message:
+          type: string
+        sessionId:
+          type: string
+        timestamp:
+          type: string
+        suggestions:
+          type: array
+          items:
+            type: string
+        urgencyLevel:
+          type: ["string", "null"]
+
+    ChatMessage:
+      type: object
+      required: [id, sessionId, role, content, timestamp]
+      properties:
+        id:
+          type: integer
+        sessionId:
+          type: string
+        role:
+          type: string
+        content:
+          type: string
+        timestamp:
+          type: string
+
+    # REPORTS
+    ResourceReport:
+      type: object
+      required: [totalResources, deployed, available, byCategory]
+      properties:
+        totalResources:
+          type: integer
+        deployed:
+          type: integer
+        available:
+          type: integer
+        byCategory:
+          type: array
+          items:
+            $ref: "#/components/schemas/TypeCount"
+        centerBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/CenterResourceCount"
+
+    NgoReport:
+      type: object
+      required: [ngoId, ngoName, totalDonations, volunteerCount, beneficiariesHelped]
+      properties:
+        ngoId:
+          type: integer
+        ngoName:
+          type: string
+        totalDonations:
+          type: number
+        volunteerCount:
+          type: integer
+        beneficiariesHelped:
+          type: integer
+        campaigns:
+          type: integer
+
+    DisasterImpact:
+      type: object
+      required: [disasterId, disasterName, type, affectedCount, requestCount, resourcesDeployed, volunteersDeployed]
+      properties:
+        disasterId:
+          type: integer
+        disasterName:
+          type: string
+        type:
+          type: string
+        affectedCount:
+          type: integer
+        requestCount:
+          type: integer
+        resourcesDeployed:
+          type: integer
+        volunteersDeployed:
+          type: integer
+        donationsReceived:
+          type: number
