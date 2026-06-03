@@ -32,9 +32,13 @@ router.get("/volunteers", async (req, res) => {
 router.post("/volunteers", async (req, res) => {
   const body = CreateVolunteerBody.safeParse(req.body);
   if (!body.success) { res.status(400).json({ error: "Invalid input" }); return; }
-  const [v] = await db.insert(volunteersTable).values(body.data).returning();
-  res.status(201).json(await enrich(v));
-});
+  const [v] = await db.insert(volunteersTable).values({
+    name: body.data.name,
+    userId: body.data.userId,
+    skills: body.data.skills,
+    location: body.data.location,
+    ngoId: body.data.ngoId,
+  }).returning();
 
 router.get("/volunteers/:id", async (req, res) => {
   const params = GetVolunteerParams.safeParse({ id: Number(req.params.id) });

@@ -66,13 +66,16 @@ router.post("/requests", async (req, res) => {
   const priority = aiScore >= 0.8 ? "critical" : aiScore >= 0.6 ? "high" : aiScore >= 0.4 ? "medium" : "low";
 
   const [inserted] = await db.insert(requestsTable).values({
-    ...body.data,
+    userId: body.data.userId,
+    disasterId: body.data.disasterId,
+    resourceType: body.data.resourceType,
+    quantity: body.data.quantity,
+    location: body.data.location,
+    description: body.data.description,
     priority,
     aiScore,
   }).returning();
-  res.status(201).json(await enrichRequest(inserted));
-});
-
+  
 router.get("/requests/:id", async (req, res) => {
   const params = GetRequestParams.safeParse({ id: Number(req.params.id) });
   if (!params.success) { res.status(400).json({ error: "Invalid id" }); return; }
