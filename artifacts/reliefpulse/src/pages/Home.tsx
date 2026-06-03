@@ -74,9 +74,9 @@ export default function Home() {
         <div className="absolute top-20 right-20 w-48 h-48 rounded-full border border-blue-500/10 animate-pulse" style={{ animationDelay: "1s" }} />
         <div className="absolute bottom-20 left-10 w-48 h-48 rounded-full border border-red-500/10 animate-pulse" style={{ animationDelay: "2s" }} />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 py-24 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-8 py-20 text-center">
           {/* Live indicator */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-medium mb-8 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium mb-8 backdrop-blur-sm tracking-widest uppercase">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
@@ -84,43 +84,38 @@ export default function Home() {
             Live Emergency Command System — India
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] font-bold tracking-tight leading-[1.2] mb-6">
             <span className="text-white">ReliefPulse</span>
-            <span className="text-white/30 mx-3">—</span>
-            <br className="sm:hidden" />
-            <span className="bg-gradient-to-r from-blue-400 via-blue-300 to-cyan-400 bg-clip-text text-transparent">
-              Empowering Disaster
-            </span>
+            <span className="text-white/25 mx-3">—</span>
+            <span className="bg-gradient-to-r from-blue-400 via-blue-300 to-cyan-400 bg-clip-text text-transparent">Empowering Disaster Response</span>
             <br />
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-300 to-blue-400 bg-clip-text text-transparent">
-              Response Through Technology
-            </span>
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-300 to-blue-400 bg-clip-text text-transparent">Through Technology</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-white/60 max-w-3xl mx-auto mb-10 leading-relaxed">
+          <p className="text-base md:text-[1.05rem] text-white/60 max-w-2xl mx-auto mb-9 leading-[1.85]">
             India's most advanced AI-powered platform for coordinating governments, NGOs, and
             relief workers in real time. Connecting victims to resources when every second counts.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
             <Link href="/register?role=victim">
-              <Button size="lg" className="h-13 px-8 text-base bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-900/40 gap-2 w-full sm:w-auto">
-                <Heart className="w-5 h-5" />
+              <Button size="lg" className="h-11 px-7 text-sm bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-900/40 gap-2 w-full sm:w-auto font-semibold">
+                <Heart className="w-4 h-4" />
                 Request Help
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
             <Link href="/register?role=volunteer">
-              <Button size="lg" className="h-13 px-8 text-base bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-900/40 gap-2 w-full sm:w-auto">
-                <UserPlus className="w-5 h-5" />
+              <Button size="lg" className="h-11 px-7 text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-900/40 gap-2 w-full sm:w-auto font-semibold">
+                <UserPlus className="w-4 h-4" />
                 Become a Volunteer
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
             <Link href="/register?role=ngo">
-              <Button size="lg" variant="outline" className="h-13 px-8 text-base border-green-500/50 text-green-400 hover:bg-green-500/10 gap-2 w-full sm:w-auto">
-                <Package className="w-5 h-5" />
+              <Button size="lg" variant="outline" className="h-11 px-7 text-sm border-green-500/50 text-green-400 hover:bg-green-500/10 gap-2 w-full sm:w-auto font-semibold">
+                <Package className="w-4 h-4" />
                 Donate Resources
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -128,21 +123,21 @@ export default function Home() {
           </div>
 
           {/* Trust indicators */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-white/40">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-green-400" />
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-white/40 tracking-wide">
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-green-400" />
               <span>Government Verified</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4 text-blue-400" />
+            <div className="flex items-center gap-1.5">
+              <Shield className="w-3.5 h-3.5 text-blue-400" />
               <span>Secure & Encrypted</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Star className="w-4 h-4 text-amber-400" />
+            <div className="flex items-center gap-1.5">
+              <Star className="w-3.5 h-3.5 text-amber-400" />
               <span>AI-Powered Intelligence</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Radio className="w-4 h-4 text-red-400" />
+            <div className="flex items-center gap-1.5">
+              <Radio className="w-3.5 h-3.5 text-red-400" />
               <span>24/7 Real-Time Monitoring</span>
             </div>
           </div>
